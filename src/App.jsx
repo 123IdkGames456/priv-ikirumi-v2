@@ -180,6 +180,21 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  useEffect(() => {
+    function handleShortcuts(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+      if (event.key === 'Escape') {
+        setModal(null);
+        setAssistantOpen(false);
+      }
+    }
+    window.addEventListener('keydown', handleShortcuts);
+    return () => window.removeEventListener('keydown', handleShortcuts);
+  }, []);
+
   const activeFolder = folders.find((folder) => folder.id === activeFolderId) || null;
   const pinnedFolders = folders.filter((folder) => folder.pinned);
   const activeTitle = activeFolder ? activeFolder.name : ({
