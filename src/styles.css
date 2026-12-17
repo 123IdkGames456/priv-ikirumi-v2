@@ -491,3 +491,30 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Dark appearance */
+.app-shell[data-theme="dark"] { color: #e8e8f2; background: #151621; }
+.app-shell[data-theme="dark"] .sidebar,
+.app-shell[data-theme="dark"] .topbar,
+.app-shell[data-theme="dark"] .mobile-nav { color: #e8e8f2; background: #1c1d2a; border-color: #303142; }
+.app-shell[data-theme="dark"] .page-content { color: #e8e8f2; }
+.app-shell[data-theme="dark"] .space-switcher,
+.app-shell[data-theme="dark"] .stat-card,
+.app-shell[data-theme="dark"] .folder-card,
+.app-shell[data-theme="dark"] .file-card,
+.app-shell[data-theme="dark"] .file-row,
+.app-shell[data-theme="dark"] .empty-state { color: #e8e8f2; background-color: #222433; border-color: #35374a; }
+.app-shell[data-theme="dark"] .welcome-banner { background: radial-gradient(circle at 82% 25%, rgba(137,119,220,.2), transparent 35%), linear-gradient(120deg,#29263e,#292d3c); }
+.app-shell[data-theme="dark"] :is(h1,h2,h3,strong,.breadcrumb,.section-heading,.page-title-row,.folder-card-copy strong,.file-card-info strong,.file-row-name strong,.stat-card strong,.assistant-panel-head strong,.assistant-welcome h2,.assistant-quick strong,.modal-card h2) { color: #ededf7; }
+.app-shell[data-theme="dark"] :is(p,small,.eyebrow,.breadcrumb span,.folder-card-copy small,.file-card-info small,.file-row-name small,.stat-card > div span,.page-footer,.assistant-panel-head span,.assistant-welcome > p:last-child,.assistant-quick small) { color: #a5a7bd; }
+.app-shell[data-theme="dark"] :is(.search-box,.chat-input,.modal-input,.chat-bubble,.focus-option,.new-options > button) { color: #e8e8f2; background: #292b3b; border-color: #3b3d52; }
+.app-shell[data-theme="dark"] :is(.search-box input,.chat-input input,.modal-input) { color: #ededf7; background: transparent; }
+.app-shell[data-theme="dark"] :is(.assistant-panel,.modal-card) { color: #e8e8f2; background: #202231; border-color: #393b50; }
+.app-shell[data-theme="dark"] .assistant-welcome { background: linear-gradient(130deg,#302c49,#332c31); }
+.app-shell[data-theme="dark"] .assistant-quick > button { border-color: #383a4d; }
+.app-shell[data-theme="dark"] .assistant-quick > button:hover,
+.app-shell[data-theme="dark"] .new-options > button:hover { background: #303247; }
+.app-shell[data-theme="dark"] .modal-close,
+.app-shell[data-theme="dark"] .icon-button { color: #d7d7e7; background-color: #303246; border-color: #414359; }
+.app-shell[data-theme="dark"] .toast { color: #e6e0ff; background: #292741; border-color: #4a456e; }
+.app-shell[data-theme="dark"] .mobile-nav button.active { color: #c4baff; background: #302d4b; }
+.app-shell[data-theme="dark"] .file-card-preview { background-color: #292b3b; }
