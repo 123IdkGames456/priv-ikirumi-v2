@@ -1,1 +1,1 @@
-export const accessPartB = [83, 74, 71, 65];
+export const accessPartB = [82, 74, 87, 65];
