@@ -423,9 +423,9 @@ function App() {
           <p className="lock-copy">Your files, ideas and everything in between. All in one calm place.</p>
           <form className="unlock-form" onSubmit={handleUnlock}>
             <label htmlFor="access-code">Your access code</label>
-            <input id="access-code" type="password" inputMode="numeric" autoComplete="current-password" maxLength={4} value={passcode} onChange={(event) => setPasscode(event.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="Enter 4 digits" autoFocus />
+            <input id="access-code" type="password" autoComplete="current-password" maxLength={32} value={passcode} onChange={(event) => setPasscode(event.target.value.slice(0, 32))} placeholder="Enter your access code" autoFocus />
             {lockError && <p className="field-error">{lockError}</p>}
-            <button className="primary-button unlock-button" type="submit" disabled={passcode.length !== 4}>Open my space <ArrowRight size={17} /></button>
+            <button className="primary-button unlock-button" type="submit" disabled={!passcode.trim()}>Open my space <ArrowRight size={17} /></button>
           </form>
           <p className="lock-foot"><ShieldCheck size={14} /> A personal space, made for you</p>
         </div>
