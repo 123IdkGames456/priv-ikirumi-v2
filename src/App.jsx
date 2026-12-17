@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { verifyAccessCode } from './security/accessGate.js';
 import {
   ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown,
   ChevronRight, Cloud, File, FileImage, FileText, Folder, FolderOpen, FolderPlus,
@@ -10,7 +11,6 @@ import {
 const STORAGE_KEY = 'ikirumi-space-v1';
 const DB_NAME = 'ikirumi-space-assets';
 const DB_STORE = 'assets';
-const ACCESS_CODE = '1290';
 
 const starter = {
   folders: [
@@ -242,7 +242,7 @@ function App() {
 
   function handleUnlock(event) {
     event.preventDefault();
-    if (passcode === ACCESS_CODE) {
+    if (verifyAccessCode(passcode)) {
       setUnlocked(true);
       setLockError('');
       try { sessionStorage.setItem('ikirumi-unlocked', 'yes'); } catch { /* Session-only fallback. */ }
