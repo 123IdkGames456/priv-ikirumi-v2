@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Archive, ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown,
-  ChevronRight, CircleHelp, Clock3, Cloud, Command, File, FileImage, FileText,
-  Folder, FolderOpen, FolderPlus, Grid2X2, HardDrive, Image as ImageIcon, LayoutGrid,
-  List, LockKeyhole, LogOut, MoreHorizontal, PanelRight, Pin, Plus, Search,
-  Settings2, ShieldCheck, Sparkles, Star, Trash2, Upload, WandSparkles, X,
-  Pencil, RotateCcw, Files, Layers3, FolderHeart, ArrowRight, SlidersHorizontal
+  ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown,
+  ChevronRight, Cloud, File, FileImage, FileText, Folder, FolderOpen, FolderPlus,
+  Grid2X2, Image as ImageIcon, LayoutGrid, List, LockKeyhole, LogOut, Pin, Plus,
+  Search, ShieldCheck, Sparkles, Star, Trash2, Upload, WandSparkles, X, Pencil,
+  RotateCcw, Files, Layers3
 } from 'lucide-react';
 
 const STORAGE_KEY = 'ikirumi-space-v1';
