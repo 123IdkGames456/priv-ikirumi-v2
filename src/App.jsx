@@ -5,7 +5,7 @@ import {
   ChevronRight, Cloud, File, FileImage, FileText, Folder, FolderOpen, FolderPlus,
   Grid2X2, Image as ImageIcon, LayoutGrid, List, LockKeyhole, LogOut, Pin, Plus,
   Search, ShieldCheck, Sparkles, Star, Trash2, Upload, WandSparkles, X, Pencil,
-  RotateCcw, Files, Layers3
+  RotateCcw, Files, Layers3, Moon, Sun
 } from 'lucide-react';
 
 const STORAGE_KEY = 'ikirumi-space-v1';
@@ -126,6 +126,7 @@ function App() {
   const initial = useMemo(() => readWorkspace(), []);
   const [folders, setFolders] = useState(initial.folders);
   const [items, setItems] = useState(initial.items);
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('ikirumi-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
   const [unlocked, setUnlocked] = useState(() => {
     try { return sessionStorage.getItem('ikirumi-unlocked') === 'yes'; } catch { return false; }
   });
@@ -147,6 +148,11 @@ function App() {
   const [toast, setToast] = useState('');
   const uploadRef = useRef(null);
   const searchRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('ikirumi-theme', theme); } catch { /* Theme still applies for this session. */ }
+  }, [theme]);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ folders, items })); } catch { setToast('Storage is full. Remove a few large files to keep changes.'); }
@@ -435,7 +441,7 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <aside className="sidebar">
         <button className="brand-mark brand-button" onClick={() => navigate('home')} aria-label="Go to overview"><span className="brand-symbol">i</span><span>ikirumi</span><span className="brand-dot">.</span></button>
         <div className="space-switcher"><div className="space-avatar">I</div><div className="space-switcher-copy"><strong>My space</strong><span>Personal workspace</span></div><ChevronDown size={15} /></div>
@@ -468,6 +474,7 @@ function App() {
           <div className="breadcrumb"><span>My space</span><ChevronRight size={14} /><strong>{activeFolder ? activeFolder.name : activeTitle}</strong></div>
           <div className="topbar-actions">
             <label className="search-box"><Search size={17} /><input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search your space" /><kbd>⌘ K</kbd></label>
+            <button className="icon-button theme-toggle" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
             <button className="icon-button assistant-top" onClick={() => setAssistantOpen(true)} title="Open space assistant"><Sparkles size={18} /></button>
             <button className="primary-button top-new" onClick={() => showModal('new')}><Plus size={17} /> <span>New</span></button>
           </div>
